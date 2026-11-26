@@ -1,5 +1,7 @@
 #pragma once
 #include <fstream>
+#include <unordered_set>
+
 #include "il2cpp-api-types.h"
 #include "mono/metadata/assembly.h"
 #include "mono/metadata/object-forward.h"
@@ -102,4 +104,15 @@ const char* GetAssemblyName(MonoClass* klass) {
     MonoImage* image = mono_class_get_image(klass);
     MonoAssembly* assembly = mono_image_get_assembly(image);
     return mono_assembly_name_get_name(mono_assembly_get_name(assembly));
+}
+std::string GetAlias(const char* name) {
+    static std::unordered_map<std::string, std::string> aliases = {
+        {"m_attributeTarget", "_attributeTarget"},
+        {"m_inherited", "_inherited"},
+        {"m_allowMultiple", "_allowMultiple"}
+    }; //i could make this a json file in the mono folder
+    if (aliases.contains(name)) {
+        return aliases[name];
+    }
+    return name;
 }

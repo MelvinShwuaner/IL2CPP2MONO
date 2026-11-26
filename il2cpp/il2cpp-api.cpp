@@ -244,7 +244,10 @@ FieldInfo* il2cpp_class_get_field_from_name(Il2CppClass* klass, const char* name
    LOGCALL();
     auto* field = (FieldInfo*)mono_class_get_field_from_name((MonoClass*)klass, name);
     if (!field) {
-        LOGW("missing field {}::{}", mono_class_get_name((MonoClass*)klass), name);
+        field = (FieldInfo*)mono_class_get_field_from_name((MonoClass*)klass, GetAlias(name).c_str());
+        if (!field) {
+            LOGW("missing field {}::{}", mono_class_get_name((MonoClass*)klass), name);
+        }
     }
     return field;
 }
